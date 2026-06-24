@@ -1,0 +1,284 @@
+/* ============================================================
+   GREEN DOCTOR — Design System 50s Retro-Modern
+   ============================================================ */
+
+:root {
+  /* Primarios */
+  --red:     #C41E3A;
+  --teal:    #0ABAB5;
+  --cream:   #F5F1E3;
+  --black:   #1A1A1A;
+
+  /* Acentos */
+  --gold:    #D4AF37;
+  --pink:    #FF10F0;
+  --yellow:  #FDB913;
+
+  /* Derivados */
+  --red-dark:   #9E1830;
+  --teal-dark:  #088F8B;
+  --cream-dark: #EAE5D0;
+  --black-soft: #2A2A2A;
+
+  /* Tipografía */
+  --font-head:   'Archivo Black', sans-serif;
+  --font-body:   'IBM Plex Sans', sans-serif;
+  --font-mono:   'IBM Plex Mono', monospace;
+  --font-script: 'Dancing Script', cursive;
+
+  /* Espaciado */
+  --space-xs:  0.5rem;
+  --space-sm:  1rem;
+  --space-md:  2rem;
+  --space-lg:  4rem;
+  --space-xl:  6rem;
+
+  /* Bordes */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 16px;
+  --radius-pill: 999px;
+
+  /* Sombras */
+  --shadow-sm: 2px 2px 0 var(--black);
+  --shadow-md: 4px 4px 0 var(--black);
+  --shadow-lg: 6px 6px 0 var(--black);
+  --shadow-red: 4px 4px 0 var(--red);
+  --shadow-teal: 4px 4px 0 var(--teal);
+  --shadow-gold: 4px 4px 0 var(--gold);
+
+  /* Neon glows */
+  --neon-teal: 0 0 10px #0ABAB5, 0 0 20px #0ABAB5, 0 0 40px #0ABAB5;
+  --neon-red:  0 0 10px #C41E3A, 0 0 20px #C41E3A, 0 0 40px #C41E3A;
+  --neon-gold: 0 0 8px #D4AF37, 0 0 16px #D4AF37;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--cream);
+  color: var(--black);
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+/* ── Scrollbar retro ── */
+::-webkit-scrollbar { width: 10px; }
+::-webkit-scrollbar-track { background: var(--black); }
+::-webkit-scrollbar-thumb {
+  background: var(--teal);
+  border: 2px solid var(--black);
+}
+::-webkit-scrollbar-thumb:hover { background: var(--red); }
+
+/* ── Tipografía base ── */
+h1, h2, h3, h4 {
+  font-family: var(--font-head);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+a { color: inherit; text-decoration: none; }
+
+img { max-width: 100%; display: block; }
+
+/* ── Utilidades ── */
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 var(--space-md);
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0,0,0,0);
+}
+
+/* ── Patrón checkerboard (reutilizable) ── */
+.checker-bg {
+  background-image:
+    repeating-conic-gradient(
+      var(--black) 0% 25%,
+      var(--cream) 0% 50%
+    );
+  background-size: 24px 24px;
+}
+
+/* ── Separador vintage ornamental ── */
+.section-divider {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  padding: var(--space-md) 0;
+}
+.section-divider::before,
+.section-divider::after {
+  content: '';
+  flex: 1;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+}
+.section-divider span {
+  font-family: var(--font-script);
+  font-size: 1.5rem;
+  color: var(--gold);
+  white-space: nowrap;
+}
+
+/* ── Botón base ── */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
+  padding: 0.75em 1.75em;
+  font-family: var(--font-head);
+  font-size: 0.9rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  border: 2px solid var(--black);
+  cursor: pointer;
+  transition: transform 0.1s ease, box-shadow 0.1s ease;
+  position: relative;
+}
+
+.btn:hover {
+  transform: translate(-2px, -2px);
+}
+.btn:active {
+  transform: translate(1px, 1px);
+  box-shadow: none !important;
+}
+
+.btn-primary {
+  background: var(--red);
+  color: var(--cream);
+  box-shadow: var(--shadow-md);
+}
+.btn-primary:hover { box-shadow: var(--shadow-lg); }
+
+.btn-secondary {
+  background: var(--teal);
+  color: var(--black);
+  box-shadow: var(--shadow-teal);
+}
+.btn-secondary:hover { box-shadow: 6px 6px 0 var(--teal-dark); }
+
+.btn-outline {
+  background: transparent;
+  color: var(--black);
+  box-shadow: var(--shadow-sm);
+}
+.btn-outline:hover {
+  background: var(--black);
+  color: var(--cream);
+  box-shadow: var(--shadow-md);
+}
+
+/* ── Badge ── */
+.badge {
+  display: inline-block;
+  padding: 0.2em 0.6em;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  border: 1.5px solid currentColor;
+}
+
+/* ── Animaciones de entrada en scroll ── */
+.fade-up {
+  opacity: 0;
+  transform: translateY(32px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+.fade-up.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.fade-in {
+  opacity: 0;
+  transition: opacity 0.7s ease;
+}
+.fade-in.visible {
+  opacity: 1;
+}
+
+/* ── Animación de pulso neon ── */
+@keyframes neonPulse {
+  0%, 100% { text-shadow: var(--neon-teal); }
+  50%       { text-shadow: 0 0 4px #0ABAB5; }
+}
+@keyframes neonPulseRed {
+  0%, 100% { text-shadow: var(--neon-red); }
+  50%       { text-shadow: 0 0 4px #C41E3A; }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(-8px); }
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+
+@keyframes shimmer {
+  0%   { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+
+/* ── Ticker tape ── */
+.ticker {
+  overflow: hidden;
+  background: var(--black);
+  border-top: 2px solid var(--gold);
+  border-bottom: 2px solid var(--gold);
+  padding: 0.6rem 0;
+}
+.ticker-inner {
+  display: flex;
+  width: max-content;
+  animation: marquee 25s linear infinite;
+}
+.ticker-item {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--gold);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 0 var(--space-lg);
+  white-space: nowrap;
+}
+.ticker-item::after {
+  content: '✦';
+  margin-left: var(--space-lg);
+  color: var(--teal);
+}
+
+/* ── Responsive ── */
+@media (max-width: 768px) {
+  :root {
+    --space-lg: 3rem;
+    --space-xl: 4rem;
+  }
+}

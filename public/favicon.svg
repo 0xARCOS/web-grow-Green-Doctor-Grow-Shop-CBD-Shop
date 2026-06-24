@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <circle cx="32" cy="32" r="30" fill="#1A1A1A" stroke="#D4AF37" stroke-width="2"/>
+  <text x="32" y="22" text-anchor="middle" font-family="serif" font-size="10" fill="#0ABAB5" font-weight="bold">GREEN</text>
+  <text x="32" y="34" text-anchor="middle" font-family="serif" font-size="10" fill="#C41E3A" font-weight="bold">DOCTOR</text>
+  <path d="M20 42 Q24 36 28 42 Q30 38 32 42 Q34 38 36 42 Q40 36 44 42" stroke="#D4AF37" stroke-width="1.5" fill="none"/>
+  <circle cx="32" cy="32" r="4" fill="none" stroke="#FDB913" stroke-width="1"/>
+</svg>

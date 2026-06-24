@@ -1,0 +1,137 @@
+.section {
+  padding: var(--space-xl) 0;
+  background: var(--black);
+  position: relative;
+  overflow: hidden;
+}
+
+.bg {
+  position: absolute;
+  inset: 0;
+  background-image: repeating-conic-gradient(
+    rgba(255,255,255,0.02) 0% 25%,
+    transparent 0% 50%
+  );
+  background-size: 32px 32px;
+  pointer-events: none;
+}
+
+.titleRow {
+  text-align: center;
+  margin-bottom: var(--space-lg);
+  position: relative;
+  z-index: 1;
+}
+
+.neonLabel {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  color: var(--teal);
+  margin-bottom: 0.75rem;
+}
+
+.title {
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  color: var(--cream);
+  line-height: 1.05;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-md);
+  position: relative;
+  z-index: 1;
+}
+
+.card {
+  background: #111;
+  border: 2px solid #2a2a2a;
+  padding: var(--space-md);
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  transition: border-color 0.25s, transform 0.25s;
+}
+
+.card:hover {
+  border-color: var(--gold);
+  transform: translateY(-4px);
+}
+
+.card:nth-child(odd):hover { border-color: var(--teal); }
+.card:nth-child(even):hover { border-color: var(--red); }
+
+.stars {
+  color: var(--gold);
+  font-size: 1rem;
+  letter-spacing: 2px;
+}
+
+.quote {
+  font-size: 0.95rem;
+  line-height: 1.75;
+  color: #ccc;
+  font-style: italic;
+  position: relative;
+  flex: 1;
+}
+
+.openQuote,
+.closeQuote {
+  font-family: var(--font-script);
+  font-size: 2rem;
+  color: var(--gold);
+  line-height: 0;
+  vertical-align: middle;
+  opacity: 0.5;
+  font-style: normal;
+}
+
+.openQuote { margin-right: 2px; }
+.closeQuote { margin-left: 2px; }
+
+.author {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  color: var(--teal);
+  text-transform: uppercase;
+  border-top: 1px solid #2a2a2a;
+  padding-top: var(--space-sm);
+}
+
+.socialCta {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-sm);
+  margin-top: var(--space-lg);
+  padding: var(--space-md);
+  border: 1px dashed #333;
+  position: relative;
+  z-index: 1;
+}
+
+.socialText {
+  font-family: var(--font-body);
+  color: #888;
+  font-size: 0.9rem;
+}
+
+.socialHandle {
+  font-family: var(--font-head);
+  font-size: 1.1rem;
+  color: var(--teal);
+  text-shadow: var(--neon-teal);
+  animation: neonPulse 3s ease-in-out infinite;
+}
+
+@media (max-width: 640px) {
+  .grid { grid-template-columns: 1fr; }
+  .socialCta { flex-direction: column; gap: 0.5rem; }
+}
