@@ -1,2 +1,9 @@
+# Dependencias y build
+node_modules
+dist
+
 # Local Netlify folder
 .netlify
+
+# Sistema
+.DS_Store
